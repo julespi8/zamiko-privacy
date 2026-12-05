@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politique de confidentialité — Zamiko / Privacy policy</title>
+    <meta name="description" content="Politique de confidentialité de Zamiko (FR) / Privacy policy of the Zamiko app (EN). Family pet log for dogs and cats.">
+    <style>
+        :root {
+            --primary: #2E5B4F;
+            --text: #1a1a1a;
+            --muted: #666;
+            --bg: #fafafa;
+            --card: #fff;
+            --line: #e5e5e5;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 32px 20px;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+        }
+        h1 { font-size: 28px; color: var(--primary); margin-bottom: 8px; }
+        h2 { font-size: 20px; margin-top: 32px; margin-bottom: 12px; color: var(--primary); }
+        h3 { font-size: 16px; margin-top: 20px; margin-bottom: 8px; }
+        .updated { color: var(--muted); font-size: 14px; margin-bottom: 32px; }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0;
+        }
+        .highlight {
+            background: #FFF8E1;
+            border-left: 4px solid #FF7043;
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-radius: 4px;
+        }
+        ul { padding-left: 24px; }
+        li { margin-bottom: 6px; }
+        a { color: var(--primary); }
+        .footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+        .langnav { margin-bottom: 28px; }
+        .langnav a { margin-right: 16px; font-weight: 600; }
+        article + article { margin-top: 64px; padding-top: 32px; border-top: 2px solid var(--line); }
+    </style>
+</head>
+<body>
+
+<nav class="langnav" aria-label="Language">
+    <a href="#fr">Français</a>
+    <a href="#en">English</a>
+</nav>
+
+<article id="fr" lang="fr">
+<h1>🐾 Politique de confidentialité — Zamiko</h1>
+<p class="updated">Dernière mise à jour : 5 décembre 2026 · Version 1.0.0</p>
+
+<div class="card">
+    <p><strong>En résumé :</strong> Zamiko n'envoie <strong>aucune donnée sur votre animal, votre carnet ou votre usage</strong> à un serveur — il n'existe aucun serveur Zamiko : aucun compte, aucun analytics à nous, et vos données restent sur votre téléphone, <strong>chiffrées au repos</strong>.</p>
+    <p><strong>Une seule chose passe par le réseau, jamais vos données :</strong> le <strong>PAIEMENT</strong> (un achat unique facultatif débloque les animaux illimités et l'export du carnet en PDF — tandis que l'export brut JSON de vos données reste 100 % libre et gratuit pour tous conformément au droit à la portabilité du RGPD — exécuté par <strong>Google Play</strong> dans son application : cette application ne transmet ni votre nom, ni votre adresse, ni quoi que ce soit sur votre animal). L'application est <strong>100 % sans publicité</strong>.</p>
+    <p>Trois bibliothèques tierces sont embarquées et méritent d'être nommées plutôt que passées sous silence : <code>androidx.security</code> (AndroidX/Google, pour chiffrer le code PIN et la clé de la base), <code>sqlcipher-android</code> (SQLCipher, Zetetic — chiffrement de la base de données locale) et <code>billing</code> (Google Play Billing, pour l'achat unique).</p>
+</div>
+
+<h2>1. Données que nous collectons</h2>
+<p>Zamiko ne collecte <strong>aucune donnée sur un serveur distant</strong>. Toutes les informations que vous saisissez restent stockées localement sur votre appareil, dans le bac à sable privé de l'application (une base de données Room <strong>chiffrée au repos par SQLCipher</strong>, inaccessible aux autres applications, et exclue des sauvegardes cloud automatiques puisque <code>allowBackup="false"</code>). Le code PIN optionnel est, lui, chiffré via Android Keystore (EncryptedSharedPreferences) et stocké sous forme de hash PBKDF2-HMAC-SHA256 à 600 000 itérations, jamais en clair.</p>
+    <p><strong>Portée exacte du chiffrement.</strong> Depuis la version 0.0.18, <strong>toute la base de données est chiffrée au repos</strong> (SQLCipher, clé de 256 bits générée aléatoirement et conservée dans le coffre chiffré du Keystore Android) : extraire le fichier de la base d'un appareil ne donne accès qu'à du contenu illisible. Le fichier d'EXPORT reste en clair par design (c'est un document destiné à votre vétérinaire) : pensez à le supprimer après envoi. En contrepartie, si le coffre Keystore de votre appareil est invalidé (restauration de sauvegarde, réinitialisation d'écran de verrouillage), la clé — donc la base — devient cryptographiquement inaccessible : l'application le signale explicitement avant d'agir, au lieu de recréer une base vide en silence.</p>
+
+<p>Les données stockées localement sont :</p>
+<ul>
+    <li>Profil de votre animal — chien ou chat (nom, espèce, race, date de naissance, poids, taille, poil, niveau d'énergie, sexe, statut de stérilisation, couleur de médaillon, photo optionnelle, notes). Pour la photo, l'application ne recopie ni ne duplique votre image : elle conserve uniquement une <strong>référence</strong> (URI) vers le fichier de votre galerie, pour laquelle elle demande un accès durable. Supprimer la photo de votre galerie rend cette référence inutilisable.</li>
+    <li>Tâches familiales (repas, promenades, médicaments, soins, etc.) avec assignations, récurrences et historique</li>
+    <li>Santé (vaccins, vermifuges, antiparasitaires, visites vétérinaires, poids, soins dentaires)</li>
+    <li>Journal quotidien (appétit, selles, énergie, comportement, notes)</li>
+    <li>Historique familial (qui a fait quoi et quand)</li>
+    <li>Configuration de l'app (thème, mode clair/sombre, code PIN optionnel, liste des membres de la famille, membre actif sélectionné)</li>
+    <li><strong>Journal d'incident (depuis la version 1.0.0)</strong> — si l'application s'arrête sur une erreur, elle inscrit sur l'appareil le <em>diagnostic technique</em> de cet arrêt : date, version de l'app, version d'Android, modèle de l'appareil et trace de l'erreur. <strong>Aucune donnée du carnet n'y figure</strong> (ni animal, ni santé, ni journal, ni balade, ni photo). Ce journal ne quitte <strong>jamais</strong> l'appareil de lui-même : il s'affiche dans <em>Menu → Signaler un problème</em>, et vous seul décidez de le partager (ou de l'effacer). Il n'existe aucun serveur de collecte, aucun outil de rapport automatique.</li>
+    <li><strong>Nouvelles fonctionnalités locales (depuis la version 1.0.0) :</strong> widget d'accueil (AppWidget local avec cache sur l'appareil), passeport compagnon, suivi de la courbe de poids, et partage/fusion direct de carnet familial de gré à gré via FileProvider sécurisé (sans intermédiaire cloud).</li>
+</ul>
+
+<div class="highlight">
+    <strong>🔒 Aucun cloud. Rien sur votre animal ne quitte l'appareil.</strong> Le carnet reste entièrement local : aucun serveur distant, aucun compte, aucun analytics à nous, et vos données de santé ne sont stockées sur aucun serveur. L'application est <strong>100 % sans publicité</strong>. Le seul usage du réseau est le <strong>paiement</strong> (traité par l'application Google Play) : il ne transmet pas le contenu de votre carnet.
+</div>
+
+<h3>Ce qui est vrai, exactement — réseau et permission INTERNET</h3>
+<p>Cette section a été réécrite après vérification du manifeste réellement publié, et non d'après une intention. Jusqu'à la version 0.0.15, elle affirmait l'absence de tout accès réseau, en s'appuyant sur la permission INTERNET. <strong>Cette affirmation était devenue fausse</strong> depuis l'ajout de la facturation, et elle ne figure donc plus ici.</p>
+<p>Ce qui est mesuré dans l'APK publié depuis la version 0.0.16 :</p>
+<ul>
+    <li>La permission <code>INTERNET</code> <strong>est présente</strong> dans le manifeste final. Elle n'est pas demandée par l'application elle-même, mais apportée par une dépendance transitive de la bibliothèque de facturation (<code>google.android.datatransport:transport-backend-cct</code>, le transport de télémétrie de Google Play Billing). <strong>Une permission présente est une capacité présente</strong> : c'est pourquoi elle est nommée ici plutôt que passée sous silence.</li>
+    <li>Le <strong>code de l'application ne transmet aucune donnée de votre carnet</strong> (animal, santé, journal, balades, photos, notes) : il n'existe aucun serveur Zamiko vers lequel l'envoyer, et l'application ne contient aucun analytics écrit par nous. L'application est 100 % sans publicité.</li>
+    <li>Le paiement lui-même se passe dans l'application <strong>Google Play</strong>, pas dans celle-ci : c'est Google Play qui affiche son écran, encaisse, et conserve la transaction. Cette application lui demande seulement « ce produit existe-t-il, et l'utilisateur l'a-t-il acheté ? ».</li>
+    <li><strong>Pourquoi ne pas simplement retirer la permission ?</strong> Parce que la bibliothèque de facturation en a besoin pour fonctionner sur certaines configurations, que le retrait ne serait pas vérifiable sans un achat réel en environnement de production, et qu'une permission retirée au jugé sous le flux d'achat — l'achat étant précisément ce que l'utilisateur paie — serait un pari. Nous préférons une capacité mesurée, nommée et justifiée à une promesse non vérifiable.</li>
+</ul>
+
+<h2>2. Permissions Android demandées</h2>
+<ul>
+    <li><strong>POST_NOTIFICATIONS</strong> (Android 13+) : pour vous envoyer les rappels de repas, promenades, vaccins, vermifuges. Vous pouvez la refuser ; l'app fonctionnera sans notifications.</li>
+    <li><strong>Accès à la galerie (via SAF)</strong> : uniquement si vous choisissez d'ajouter une photo à la fiche de votre animal. La photo reste dans votre galerie.</li>
+    <li><strong>SCHEDULE_EXACT_ALARM</strong> (depuis V0.0.11) : pour sonner pile à l'heure de vos tâches (ex. repas 19h00). Sans elle, les rappels restent approximatifs via le système (toutes les ~12h).</li>
+    <li><strong>RECEIVE_BOOT_COMPLETED</strong> (depuis V0.0.11) : pour replanifier vos rappels après un redémarrage du téléphone. Aucune donnée lue ni envoyée.</li>
+    <li><strong>USE_BIOMETRIC</strong> (optionnel) : pour déverrouiller l'application par empreinte digitale ou reconnaissance faciale en complément du code PIN. Traitée localement par Android, ne transmet rien.</li>
+</ul>
+
+<p>Chaque demande de permission sensible est précédée d'une explication (justification) et, en cas de refus définitif, l'application propose un accès direct aux réglages Android au lieu d'échouer silencieusement.</p>
+
+<h3>Permissions techniques ajoutées par les bibliothèques</h3>
+<p>Le manifeste final de l'application — celui de l'APK publié — déclare des permissions qui ne viennent pas de nous mais des bibliothèques embarquées. Elles sont listées ci-dessous, avec ce que chacune permet — et notamment si elle permet de <strong>transmettre</strong> quelque chose. Cette liste est celle du manifeste fusionné, vérifiée automatiquement à chaque build contre une déclaration unique, ce qui fait échouer la compilation si une mise à jour de dépendance en ajoute une sans que cette page soit corrigée.</p>
+<ul>
+    <li><code>WAKE_LOCK</code> et <code>FOREGROUND_SERVICE</code> (WorkManager, qui planifie vos rappels) : garder le process éveillé et visible le temps de terminer une tâche planifiée. <strong>Ne transmet rien.</strong></li>
+    <li><code>ACCESS_NETWORK_STATE</code> (Google Play Services, transport de la facturation) : <em>lire</em> l'état de la connexion (connecté ou non). Ne permet pas d'ouvrir une connexion — <strong>ne transmet rien par elle-même</strong>.</li>
+    <li><code>&lt;votre application&gt;.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code> (AndroidX) : permission fabriquée par AndroidX pour protéger les récepteurs internes de l'application des autres applications du téléphone. Son nom dépend de l'identifiant de l'application. <strong>Ne transmet rien.</strong></li>
+    <li><code>com.android.vending.BILLING</code> (Google Play Billing) : autorise l'application à parler à l'application Google Play installée sur l'appareil, pour l'achat unique. Elle ne donne pas accès à Internet : la transaction est exécutée par Google Play. <strong>Elle ne transmet rien sur votre animal.</strong></li>
+    <li><code>INTERNET</code> (apportée par la dépendance de télémétrie de la bibliothèque de facturation) : <strong>c'est la seule permission de cette liste qui permettrait d'ouvrir une connexion réseau</strong>, et elle est la raison de la réécriture de cette page. Voir la section « Ce qui est vrai, exactement » ci-dessus : le code de l'application n'y envoie jamais le contenu du carnet.</li>
+</ul>
+<p>⚠️ Une précision pour la même raison : certains composants techniques portent un attribut <code>android:permission</code> (<code>BIND_JOB_SERVICE</code> sur le service de tâches, <code>DUMP</code> sur les receveurs de diagnostic AndroidX). Ce ne sont <strong>pas</strong> des permissions demandées : ce sont les permissions que le SYSTÈME doit détenir pour appeler ces composants. L'application ne les obtient jamais et ne les utilise jamais.</p>
+
+<p>L'application <strong>ne demande pas</strong> :</p>
+<ul>
+    <li>❌ STOCKAGE EXTERNE (<code>WRITE_EXTERNAL_STORAGE</code>) — l'export d'un fichier passe par le sélecteur de destination Android, jamais par un accès direct à vos fichiers</li>
+    <li>❌ MICROPHONE / CAMERA — pas d'enregistrement</li>
+    <li>❌ CONTACTS — pas d'accès à votre carnet d'adresses</li>
+    <li>❌ TÉLÉPHONE — pas d'appel ni de SMS</li>
+    <li>❌ CALENDRIER — pas d'écriture</li>
+    <li>❌ LOCALISATION — aucune permission de localisation ; une balade se note par sa durée et un prénom, sans position</li>
+</ul>
+
+<h2>3. Public cible et usage familial</h2>
+<p>Zamiko s'adresse à un <strong>public général (adultes et adolescents à partir de 13 ans)</strong> propriétaire d'animaux de compagnie. L'application n'est pas conçue pour les enfants de moins de 13 ans en autonomie et n'est pas inscrite au programme Familles de Google Play. Dans le cadre d'un foyer partagé, les membres de la famille peuvent se voir attribuer le rôle « Enfant » pour cocher les tâches quotidiennes (repas, balades) sans pouvoir modifier ou supprimer les fiches de santé ni les données de l'animal : cette restriction repose sur le code PIN du parent.</p>
+
+<div class="card">
+    <h3>Protection des mineurs et conformité</h3>
+    <p>Conformément aux directives de protection de la vie privée :</p>
+    <ul>
+        <li>Les données du carnet ne sont jamais utilisées à des fins commerciales par Zamiko — il n'existe aucun serveur Zamiko vers lequel les envoyer</li>
+        <li>L'application est <strong>100 % sans publicité pour tous les utilisateurs</strong> (aucun encart, aucune annonce, aucun identifiant publicitaire collecté)</li>
+        <li>Aucun profilage, aucune décision automatisée par Zamiko</li>
+        <li>Aucun transfert de données du carnet vers des pays tiers</li>
+        <li>Contrôle d'accès par code PIN optionnel de 4 à 6 chiffres (hash PBKDF2-HMAC-SHA256 600 000 itérations + sel aléatoire, stockage chiffré Keystore, blocage à partir de 5 essais erronés — 1 min puis 2, 4, 8, 16, 32 min, plafonné à 1 h — écran protégé contre les captures)</li>
+        <li>Suppression totale des données par désinstallation de l'app</li>
+    </ul>
+    <p>Âge minimum d'utilisation autonome : <strong>13 ans</strong> (conformément aux conditions d'utilisation des services Google Play et de la majorité numérique). Les enfants plus jeunes utilisent l'application sous la supervision exclusive de leurs parents.</p>
+</div>
+
+<h2>4. Vos droits</h2>
+<p>Conformément au RGPD, vous disposez à tout moment des droits suivants :</p>
+<ul>
+    <li><strong>Droit d'accès</strong> : toutes vos données sont visibles dans l'app (écrans Animaux, Tâches, Santé, Balades, Historique familial)</li>
+    <li><strong>Droit de rectification</strong> : vous pouvez modifier ou supprimer chaque entrée</li>
+    <li><strong>Droit à l'effacement</strong> : menu → "Réinitialiser TOUTES les données" ou désinstaller l'app</li>
+    <li><strong>Droit à la portabilité</strong> : l'export complet de vos données brutes au format standard JSON est <strong>100 % libre et gratuit pour tous les utilisateurs</strong> (menu → « Sauvegarde » / « Exporter »). Vous pouvez exporter à tout moment, et réimporter une sauvegarde d'un seul animal, sans aucun paiement ni abonnement. Réimporter plusieurs animaux suppose l'achat unique (la version gratuite n'en accepte qu'un) : le fichier est alors refusé et les données déjà présentes ne sont pas modifiées. L'export du carnet en PDF relève aussi de cet achat.</li>
+    <li><strong>Droit d'opposition</strong> : vous pouvez désactiver les notifications à tout moment dans les paramètres Android</li>
+</ul>
+
+<h2>5. Sécurité des données</h2>
+<ul>
+    <li>Code PIN optionnel de 4 à 6 chiffres : hash PBKDF2-HMAC-SHA256 600 000 itérations + sel 16 octets, comparaison constant-time, stockage en EncryptedSharedPreferences (Keystore), <strong>blocage progressif</strong> à partir de 5 essais erronés (1 min, puis 2, 4, 8, 16 et 32 min, plafonné à 1 h ; le compteur est enregistré sur l'appareil, donc fermer l'application ne le remet pas à zéro), auto-verrouillage après 2 min en arrière-plan, écran FLAG_SECURE anti-capture</li>
+    <li><strong>Base de données chiffrée au repos</strong> (depuis la version 0.0.18) : l'ensemble des sept tables est chiffré par SQLCipher avec une clé de 256 bits générée aléatoirement et conservée dans le coffre chiffré du Keystore. Extraire le fichier de la base d'un appareil ne donne accès qu'à du contenu illisible. Si le coffre Keystore est invalidé, l'application <strong>refuse d'ouvrir une base devenue illisible</strong> et le dit, au lieu de recréer une base vide en silence</li>
+    <li><strong>Aucune donnée n'est jamais effacée automatiquement</strong>, quel que soit le nombre d'erreurs de saisie du code PIN : le blocage progressif protège le code sans rien détruire. Le code compte 4 à 6 chiffres : avec ce blocage, parcourir les combinaisons (10 000 pour 4 chiffres, 1 000 000 pour 6 chiffres) demanderait plus d'un an, y compris pour le code le plus court. L'effacement du carnet n'existe que comme <strong>action explicite de votre part</strong>, derrière une confirmation : « Réinitialiser TOUTES les données » dans le Menu, ou la récupération proposée quand le coffre chiffré du code PIN est devenu illisible (clé Keystore invalidée par une restauration de sauvegarde ou une réinitialisation d'écran de verrouillage), auquel cas le code — donc les données — est cryptographiquement inaccessible et l'application le dit avant d'agir</li>
+    <li>Données santé exclues des sauvegardes Google auto et du transfert device-to-device (<code>allowBackup="false"</code> ; <code>backup_rules.xml</code> et <code>data_extraction_rules.xml</code> maintiennent cette exclusion si la sauvegarde était activée un jour)</li>
+    <li>Le contenu du carnet n'est transmis à personne : pas de risque d'interception de vos données de santé. La permission <code>INTERNET</code> étant présente (facturation — cf. section 1), la formulation exacte est celle-ci : l'application n'envoie <strong>rien</strong> de votre animal, de votre santé ni de votre usage — le réseau n'est utilisé que pour demander à Google Play si l'achat unique existe.</li>
+    <li><strong>Chiffrement complet de la base, PIN chiffré :</strong> depuis la version 0.0.18, les données canine et de santé sont chiffrées au repos dans la base SQLCipher (clé Keystore) ; le code PIN est dans des préférences chiffrées (Keystore). Les exports JSON/PDF et partages véto restent <strong>en clair par design</strong> : pensez à supprimer le fichier après envoi. Ces exports ne contiennent <strong>aucune image</strong> (le partage de la photo de l'animal n'existe pas dans l'application) ; l'export JSON ne contient que la référence (URI) de la photo</li>
+    <li>Code source auditable ; dépendances open source, à l'exception des bibliothèques Google/AndroidX et de SQLCipher (Zetetic, open source) citées en tête de page</li>
+</ul>
+
+<h2>6. Conservation des données</h2>
+<p>Vos données sont conservées tant que l'application est installée sur votre appareil. Aucune conservation côté serveur (il n'y a pas de serveur).</p>
+<p>À la désinstallation de l'app, toutes les données locales sont supprimées par Android.</p>
+<p>En dehors de ces deux gestes — la désinstallation, et l'effacement explicite décrit en section 5 — <strong>rien ne supprime vos données</strong> : ni un nombre d'erreurs de code PIN, ni une mise à jour de l'application, ni un redémarrage du téléphone. Les sauvegardes automatiques Google étant désactivées (<code>allowBackup="false"</code>), l'export JSON est le seul moyen de conserver une copie hors de l'appareil ; l'import de ce fichier est gratuit. La version gratuite n'accepte qu'un seul animal : un import ou une fusion qui en produirait plusieurs est refusé, sans toucher aux données déjà présentes, tant que l'achat unique n'est pas débloqué.</p>
+
+<h2>7. Modifications de cette politique</h2>
+<p>Toute modification de cette politique sera signalée par une mise à jour de la date en haut de cette page et, le cas échéant, par une notification dans l'app lors de la prochaine ouverture après mise à jour.</p>
+
+<h2>8. Contact</h2>
+<p>Pour toute question relative à cette politique, à l'assistance ou à vos données :</p>
+<ul>
+    <li><a href="mailto:contact.salamandrestudio+zamiko@gmail.com">contact.salamandrestudio+zamiko@gmail.com</a></li>
+    <li>Réponse sous 7 jours ouvrés</li>
+</ul>
+
+<h2>9. Base légale du traitement (RGPD)</h2>
+<p>Le traitement de vos données locales est fondé sur :</p>
+<ul>
+    <li>Votre <strong>consentement</strong> explicite lors de l'installation et de la première utilisation</li>
+    <li>Votre <strong>intérêt légitime</strong> à gérer la santé de votre animal de compagnie</li>
+    <li>Les données du carnet ne font l'objet d'aucun traitement marketing, profilage ni transfert commercial de notre part. L'application est 100 % sans publicité</li>
+</ul>
+
+<div class="footer">
+    <p>© 2026 Zamiko · App familiale pour chiens et chats · carnet 100 % local · chiffré · 0 serveur · sans analytics à nous</p>
+</div>
+</article>
+
+<article id="en" lang="en">
+<h1>🐾 Privacy policy — Zamiko</h1>
+<p class="updated">Last updated: 5 December 2026 · Version 1.0.0</p>
+
+<div class="card">
+    <p><strong>In short:</strong> Zamiko does not send <strong>any data about your pet, your log or your use</strong> to a server — there is no Zamiko server: no account, no analytics of ours, and your data stays on your phone, <strong>encrypted at rest</strong>.</p>
+    <p><strong>Only one thing uses the network, never your data:</strong> <strong>PAYMENT</strong> (an optional one-time purchase unlocks unlimited pets and PDF export of the log — while the raw JSON export of your data stays 100% free for everyone, as required by the GDPR right to data portability — carried out by <strong>Google Play</strong> in its own app: this app sends neither your name, nor your address, nor anything about your pet). The app is <strong>100% ad-free</strong>.</p>
+    <p>Three bundled third-party libraries are named rather than left unspoken: <code>androidx.security</code> (AndroidX/Google, to encrypt the PIN and the database key), <code>sqlcipher-android</code> (SQLCipher, Zetetic — encryption of the local database) and <code>billing</code> (Google Play Billing, for the one-time purchase).</p>
+</div>
+
+<h2>1. Data we collect</h2>
+<p>Zamiko collects <strong>no data on a remote server</strong>. Everything you enter stays on your device, in the app's private sandbox (a Room database <strong>encrypted at rest with SQLCipher</strong>, inaccessible to other apps, and excluded from automatic cloud backup because <code>allowBackup="false"</code>). The optional PIN is encrypted via the Android Keystore (EncryptedSharedPreferences) and stored as a PBKDF2-HMAC-SHA256 hash at 600,000 iterations, never in clear text.</p>
+<p><strong>Exact scope of encryption.</strong> Since version 0.0.18, <strong>the whole database is encrypted at rest</strong> (SQLCipher, a randomly generated 256-bit key kept in the Android Keystore). Copying the database file off the device yields only unreadable content. The EXPORT file stays in clear text on purpose (it is a document meant for your vet): delete it after you send it. If the device Keystore is invalidated (backup restore, lock-screen reset), the key — and therefore the database — becomes cryptographically unreachable: the app says so explicitly before it acts, instead of silently creating an empty database.</p>
+
+<p>Data stored locally:</p>
+<ul>
+    <li>Your pet's profile — dog or cat (name, species, breed, date of birth, weight, size, coat, energy level, sex, neuter status, tag colour, optional photo, notes). For the photo, the app does not copy your image: it keeps only a <strong>reference</strong> (URI) to the file in your gallery, and asks for durable access. Deleting the photo from the gallery makes that reference useless.</li>
+    <li>Family tasks (meals, walks, medication, care, and so on) with assignments, recurrence and history</li>
+    <li>Health (vaccines, deworming, parasite treatments, vet visits, weight, dental care)</li>
+    <li>Daily log (appetite, stools, energy, behaviour, notes)</li>
+    <li>Family history (who did what, and when)</li>
+    <li>App settings (theme, light/dark mode, optional PIN, family members, selected active member)</li>
+    <li><strong>Incident log (since version 1.0.0)</strong> — if the app stops on an error, it writes on the device the <em>technical diagnosis</em> of that stop: date, app version, Android version, device model and the error trace. <strong>No logbook data is included</strong> (no pet, health, journal, walk or photo). This log never leaves the device by itself: it is shown in <em>Menu → Report a problem</em>, and only you decide to share it or delete it. There is no collection server and no automatic crash reporter.</li>
+    <li><strong>Local features (since version 1.0.0):</strong> home-screen widget (local AppWidget with an on-device cache), pet passport, weight curve, and direct family-log share/merge via a secured FileProvider (no cloud intermediary).</li>
+</ul>
+
+<div class="highlight">
+    <strong>🔒 No cloud. Nothing about your pet leaves the device.</strong> The log stays entirely local: no remote server, no account, no analytics of ours, and your health data is not stored on any server. The app is <strong>100% ad-free</strong>. The only use of the network is <strong>payment</strong> (handled by the Google Play app): it does not transmit the contents of your log.
+</div>
+
+<h3>What is true, exactly — network and the INTERNET permission</h3>
+<p>This section was rewritten after checking the manifest that is actually published, not an intention. Up to version 0.0.15 it claimed there was no network access at all, based on the INTERNET permission. <strong>That claim had become false</strong> once billing was added, and it is no longer made here.</p>
+<p>What is measured in the APK published since version 0.0.16:</p>
+<ul>
+    <li>The <code>INTERNET</code> permission <strong>is present</strong> in the final manifest. The app itself does not request it; it is brought in by a transitive dependency of the billing library (<code>google.android.datatransport:transport-backend-cct</code>, Google Play Billing's telemetry transport). <strong>A permission that is present is a capability that is present</strong>: that is why it is named here.</li>
+    <li>The <strong>app's code does not transmit any logbook data</strong> (pet, health, journal, walks, photos, notes): there is no Zamiko server to send it to, and the app contains no analytics written by us. The app is 100% ad-free.</li>
+    <li>Payment itself happens in the <strong>Google Play</strong> app, not in this one: Google Play shows its screen, takes the payment and keeps the transaction. This app only asks “does this product exist, and has the user bought it?”</li>
+    <li><strong>Why not simply remove the permission?</strong> Because the billing library needs it on some configurations, because removal cannot be verified without a real purchase in production, and because removing a permission by guesswork under the purchase flow — the very thing the user pays for — would be a gamble. A measured, named and justified capability is preferable to an unverifiable promise.</li>
+</ul>
+
+<h2>2. Android permissions requested</h2>
+<ul>
+    <li><strong>POST_NOTIFICATIONS</strong> (Android 13+): reminders for meals, walks, vaccines and deworming. You can refuse it; the app works without notifications.</li>
+    <li><strong>Gallery access (via SAF)</strong>: only if you choose to add a photo to your pet's profile. The photo stays in your gallery.</li>
+    <li><strong>SCHEDULE_EXACT_ALARM</strong> (since V0.0.11): to ring exactly at the time of your tasks (for example a meal at 19:00). Without it, reminders stay approximate via the system (about every 12 hours).</li>
+    <li><strong>RECEIVE_BOOT_COMPLETED</strong> (since V0.0.11): to reschedule your reminders after the phone restarts. No data is read or sent.</li>
+    <li><strong>USE_BIOMETRIC</strong> (optional): to unlock the app with fingerprint or face recognition in addition to the PIN. Handled locally by Android; nothing is transmitted.</li>
+</ul>
+
+<p>Each sensitive permission request is preceded by an explanation and, if you permanently refuse, the app offers a direct link to Android settings instead of failing silently.</p>
+
+<h3>Technical permissions added by libraries</h3>
+<p>The final manifest — the one in the published APK — declares permissions that come from bundled libraries, not from us. They are listed below, with what each allows, and in particular whether it can <strong>transmit</strong> anything. This list is the merged manifest, checked automatically on every build against a single declaration, so compilation fails if a dependency update adds one without this page being corrected.</p>
+<ul>
+    <li><code>WAKE_LOCK</code> and <code>FOREGROUND_SERVICE</code> (WorkManager, which schedules your reminders): keep the process awake and visible long enough to finish a scheduled task. <strong>Transmits nothing.</strong></li>
+    <li><code>ACCESS_NETWORK_STATE</code> (Google Play services, billing transport): <em>read</em> whether the device is connected. It does not open a connection — <strong>it transmits nothing by itself</strong>.</li>
+    <li><code>&lt;your app&gt;.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code> (AndroidX): a permission created by AndroidX to protect the app's internal receivers from other apps on the phone. Its name depends on the application id. <strong>Transmits nothing.</strong></li>
+    <li><code>com.android.vending.BILLING</code> (Google Play Billing): lets the app talk to the Google Play app installed on the device, for the one-time purchase. It does not grant Internet access: the transaction is carried out by Google Play. <strong>It transmits nothing about your pet.</strong></li>
+    <li><code>INTERNET</code> (brought in by the billing library's telemetry dependency): <strong>the only permission in this list that could open a network connection</strong>, and the reason this page was rewritten. See “What is true, exactly” above: the app's code never sends the log's contents over it.</li>
+</ul>
+<p>For the same reason: some technical components carry an <code>android:permission</code> attribute (<code>BIND_JOB_SERVICE</code> on the job service, <code>DUMP</code> on AndroidX diagnostic receivers). These are <strong>not</strong> permissions the app requests: they are permissions the SYSTEM must hold to call those components. The app never obtains them and never uses them.</p>
+
+<p>The app <strong>does not request</strong>:</p>
+<ul>
+    <li>external storage (<code>WRITE_EXTERNAL_STORAGE</code>) — exporting a file goes through Android's destination picker, never through direct access to your files</li>
+    <li>microphone / camera — no recording</li>
+    <li>contacts — no access to your address book</li>
+    <li>phone — no calls or SMS</li>
+    <li>calendar — no writing</li>
+    <li>location — no location permission; a walk is recorded by its duration and a first name, without a position</li>
+</ul>
+
+<h2>3. Audience and family use</h2>
+<p>Zamiko is for a <strong>general audience (adults and teenagers from 13)</strong> who keep pets. It is not designed for children under 13 using it on their own, and it is not enrolled in Google Play's Families programme. In a shared household, family members can be given the “Child” role to tick daily tasks (meals, walks) without being able to edit or delete health records or the pet's data: that restriction rests on the parent's PIN.</p>
+
+<div class="card">
+    <h3>Minors and compliance</h3>
+    <p>In line with privacy guidance:</p>
+    <ul>
+        <li>Logbook data is never used commercially by Zamiko — there is no Zamiko server to send it to</li>
+        <li>The app is <strong>100% ad-free for every user</strong> (no banner, no ad, no advertising identifier collected)</li>
+        <li>No profiling and no automated decision by Zamiko</li>
+        <li>No transfer of logbook data to third countries</li>
+        <li>Optional access control by a 4-to-6-digit PIN (PBKDF2-HMAC-SHA256 hash, 600,000 iterations + random salt, Keystore storage, lockout from 5 wrong attempts — 1 min, then 2, 4, 8, 16, 32 min, capped at 1 hour — screen protected against capture)</li>
+        <li>All data is removed by uninstalling the app</li>
+    </ul>
+    <p>Minimum age for unsupervised use: <strong>13</strong> (in line with Google Play's terms and the digital age of consent). Younger children use the app only under their parents' supervision.</p>
+</div>
+
+<h2>4. Your rights</h2>
+<p>Under the GDPR, you have the following rights at any time:</p>
+<ul>
+    <li><strong>Access</strong>: all your data is visible in the app (Pets, Tasks, Health, Walks, Family history)</li>
+    <li><strong>Rectification</strong>: you can edit or delete each entry</li>
+    <li><strong>Erasure</strong>: Menu → “Reset ALL data”, or uninstall the app</li>
+    <li><strong>Portability</strong>: the full export of your raw data as standard JSON is <strong>100% free for every user</strong> (Menu → “Backup” / “Export”). You can export at any time, and re-import a backup of a single pet, with no payment and no subscription. Re-importing several pets requires the one-time purchase (the free version accepts only one): the file is then refused and the data already on the device is left unchanged. PDF export of the log is part of that same purchase.</li>
+    <li><strong>Objection</strong>: you can turn notifications off at any time in Android settings</li>
+</ul>
+
+<h2>5. Data security</h2>
+<ul>
+    <li>Optional 4-to-6-digit PIN: PBKDF2-HMAC-SHA256 hash, 600,000 iterations + 16-byte salt, constant-time comparison, stored in EncryptedSharedPreferences (Keystore), <strong>progressive lockout</strong> from 5 wrong attempts (1 min, then 2, 4, 8, 16 and 32 min, capped at 1 hour; the counter is stored on the device, so closing the app does not reset it), auto-lock after 2 min in the background, FLAG_SECURE screen</li>
+    <li><strong>Database encrypted at rest</strong> (since version 0.0.18): all seven tables are encrypted by SQLCipher with a randomly generated 256-bit key kept in the Keystore. Copying the database file off the device yields only unreadable content. If the Keystore is invalidated, the app <strong>refuses to open a database that has become unreadable</strong> and says so, instead of silently creating an empty one</li>
+    <li><strong>No data is ever erased automatically</strong>, however many times the PIN is entered wrong: progressive lockout protects the code without destroying anything. The PIN is 4 to 6 digits: with this lockout, trying every combination (10,000 for 4 digits, 1,000,000 for 6 digits) would take more than a year, including for the shortest code. The log is erased only as an <strong>explicit action by you</strong>, behind a confirmation: “Reset ALL data” in the Menu, or the recovery offered when the PIN's encrypted store has become unreadable (Keystore key invalidated by a backup restore or a lock-screen reset), in which case the code — and therefore the data — is cryptographically unreachable and the app says so before it acts</li>
+    <li>Health data is excluded from automatic Google backups and from device-to-device transfer (<code>allowBackup="false"</code>; <code>backup_rules.xml</code> and <code>data_extraction_rules.xml</code> keep that exclusion if backup were ever turned on)</li>
+    <li>The log's contents are not sent to anyone. Because the <code>INTERNET</code> permission is present (billing — see section 1), the exact wording is: the app sends <strong>nothing</strong> about your pet, your health or your use — the network is used only to ask Google Play whether the one-time purchase exists.</li>
+    <li><strong>Full database encryption, encrypted PIN:</strong> since version 0.0.18, pet and health data are encrypted at rest in the SQLCipher database (Keystore key); the PIN lives in encrypted preferences (Keystore). JSON/PDF exports and vet shares stay <strong>in clear text on purpose</strong>: delete the file after you send it. Those exports contain <strong>no image</strong> (sharing the pet's photo does not exist in the app); the JSON export contains only the photo's reference (URI)</li>
+    <li>Auditable source code; open-source dependencies, except the Google/AndroidX libraries and SQLCipher (Zetetic, open source) named at the top of this page</li>
+</ul>
+
+<h2>6. How long data is kept</h2>
+<p>Your data is kept for as long as the app is installed on your device. Nothing is kept on a server (there is no server).</p>
+<p>When you uninstall the app, Android deletes all local data.</p>
+<p>Apart from those two gestures — uninstall, and the explicit erasure described in section 5 — <strong>nothing deletes your data</strong>: not a number of wrong PINs, not an app update, not a phone restart. Automatic Google backups are off (<code>allowBackup="false"</code>), so the JSON export is the only way to keep a copy off the device; importing that file is free. The free version accepts only one pet: an import or a merge that would produce several is refused, without touching the data already present, until the one-time purchase is unlocked.</p>
+
+<h2>7. Changes to this policy</h2>
+<p>Any change to this policy is shown by an updated date at the top of this page and, where relevant, by a notice in the app the next time you open it after an update.</p>
+
+<h2>8. Contact</h2>
+<p>For any question about this policy, support, or your data:</p>
+<ul>
+    <li><a href="mailto:contact.salamandrestudio+zamiko@gmail.com">contact.salamandrestudio+zamiko@gmail.com</a></li>
+    <li>Reply within 7 business days</li>
+</ul>
+
+<h2>9. Legal basis (GDPR)</h2>
+<p>Processing of your local data is based on:</p>
+<ul>
+    <li>Your explicit <strong>consent</strong> when you install and first use the app</li>
+    <li>Your <strong>legitimate interest</strong> in managing your pet's health</li>
+    <li>Logbook data is not used for marketing, profiling or commercial transfer by us. The app is 100% ad-free</li>
+</ul>
+
+<div class="footer">
+    <p>© 2026 Zamiko · Family app for dogs and cats · 100% local log · encrypted · no server · no analytics of ours</p>
+</div>
+</article>
+
+</body>
+</html>
