@@ -74,7 +74,7 @@
 
 <p>Les données stockées localement sont :</p>
 <ul>
-    <li>Profil de votre animal — chien ou chat (nom, espèce, race, date de naissance, poids, taille, poil, niveau d'énergie, sexe, statut de stérilisation, couleur de médaillon, photo optionnelle, notes). Pour la photo, l'application ne recopie ni ne duplique votre image : elle conserve uniquement une <strong>référence</strong> (URI) vers le fichier de votre galerie, pour laquelle elle demande un accès durable. Supprimer la photo de votre galerie rend cette référence inutilisable.</li>
+    <li>Profil de votre animal — chien ou chat (nom, espèce, race, date de naissance, poids, taille, poil, niveau d'énergie, sexe, statut de stérilisation, couleur de médaillon, photo optionnelle, notes). Pour la photo, vous choisissez : <strong>galerie</strong> (référence URI avec accès durable — supprimer le fichier de la galerie rend la référence inutilisable) ou <strong>appareil photo</strong> (image stockée uniquement dans le bac à sable privé de l'application, jamais envoyée).</li>
     <li>Tâches familiales (repas, promenades, médicaments, soins, etc.) avec assignations, récurrences et historique</li>
     <li>Santé (vaccins, vermifuges, antiparasitaires, visites vétérinaires, poids, soins dentaires)</li>
     <li>Journal quotidien (appétit, selles, énergie, comportement, notes)</li>
@@ -101,7 +101,8 @@
 <h2>2. Permissions Android demandées</h2>
 <ul>
     <li><strong>POST_NOTIFICATIONS</strong> (Android 13+) : pour vous envoyer les rappels de repas, promenades, vaccins, vermifuges. Vous pouvez la refuser ; l'app fonctionnera sans notifications.</li>
-    <li><strong>Accès à la galerie (via SAF)</strong> : uniquement si vous choisissez d'ajouter une photo à la fiche de votre animal. La photo reste dans votre galerie.</li>
+    <li><strong>Accès à la galerie (via SAF)</strong> : uniquement si vous choisissez une image déjà présente pour la fiche de votre animal. La photo reste dans votre galerie.</li>
+    <li><strong>CAMERA</strong> : uniquement si vous choisissez de photographier votre animal pour sa fiche. Refusable : la galerie et les portraits illustrés restent disponibles. La photo capturée est stockée dans le bac à sable de l'application. Ne transmet rien.</li>
     <li><strong>SCHEDULE_EXACT_ALARM</strong> (depuis V0.0.11) : pour sonner pile à l'heure de vos tâches (ex. repas 19h00). Sans elle, les rappels restent approximatifs via le système (toutes les ~12h).</li>
     <li><strong>RECEIVE_BOOT_COMPLETED</strong> (depuis V0.0.11) : pour replanifier vos rappels après un redémarrage du téléphone. Aucune donnée lue ni envoyée.</li>
     <li><strong>USE_BIOMETRIC</strong> (optionnel) : pour déverrouiller l'application par empreinte digitale ou reconnaissance faciale en complément du code PIN. Traitée localement par Android, ne transmet rien.</li>
@@ -123,7 +124,7 @@
 <p>L'application <strong>ne demande pas</strong> :</p>
 <ul>
     <li>❌ STOCKAGE EXTERNE (<code>WRITE_EXTERNAL_STORAGE</code>) — l'export d'un fichier passe par le sélecteur de destination Android, jamais par un accès direct à vos fichiers</li>
-    <li>❌ MICROPHONE / CAMERA — pas d'enregistrement</li>
+    <li>❌ MICROPHONE — pas d'enregistrement audio</li>
     <li>❌ CONTACTS — pas d'accès à votre carnet d'adresses</li>
     <li>❌ TÉLÉPHONE — pas d'appel ni de SMS</li>
     <li>❌ CALENDRIER — pas d'écriture</li>
@@ -212,7 +213,7 @@
 
 <p>Data stored locally:</p>
 <ul>
-    <li>Your pet's profile — dog or cat (name, species, breed, date of birth, weight, size, coat, energy level, sex, neuter status, tag colour, optional photo, notes). For the photo, the app does not copy your image: it keeps only a <strong>reference</strong> (URI) to the file in your gallery, and asks for durable access. Deleting the photo from the gallery makes that reference useless.</li>
+    <li>Your pet's profile — dog or cat (name, species, breed, date of birth, weight, size, coat, energy level, sex, neuter status, tag colour, optional photo, notes). For the photo, you choose: <strong>gallery</strong> (URI reference with durable access — deleting the gallery file makes the reference useless) or <strong>camera</strong> (image stored only in the app's private sandbox, never sent).</li>
     <li>Family tasks (meals, walks, medication, care, and so on) with assignments, recurrence and history</li>
     <li>Health (vaccines, deworming, parasite treatments, vet visits, weight, dental care)</li>
     <li>Daily log (appetite, stools, energy, behaviour, notes)</li>
@@ -239,7 +240,8 @@
 <h2>2. Android permissions requested</h2>
 <ul>
     <li><strong>POST_NOTIFICATIONS</strong> (Android 13+): reminders for meals, walks, vaccines and deworming. You can refuse it; the app works without notifications.</li>
-    <li><strong>Gallery access (via SAF)</strong>: only if you choose to add a photo to your pet's profile. The photo stays in your gallery.</li>
+    <li><strong>Gallery access (via SAF)</strong>: only if you pick an existing image for your pet's profile. The photo stays in your gallery.</li>
+    <li><strong>CAMERA</strong>: only if you choose to photograph your pet for the profile. You can refuse it; the gallery and illustrated portraits remain available. The captured photo is stored in the app sandbox. Transmits nothing.</li>
     <li><strong>SCHEDULE_EXACT_ALARM</strong> (since V0.0.11): to ring exactly at the time of your tasks (for example a meal at 19:00). Without it, reminders stay approximate via the system (about every 12 hours).</li>
     <li><strong>RECEIVE_BOOT_COMPLETED</strong> (since V0.0.11): to reschedule your reminders after the phone restarts. No data is read or sent.</li>
     <li><strong>USE_BIOMETRIC</strong> (optional): to unlock the app with fingerprint or face recognition in addition to the PIN. Handled locally by Android; nothing is transmitted.</li>
@@ -261,7 +263,7 @@
 <p>The app <strong>does not request</strong>:</p>
 <ul>
     <li>external storage (<code>WRITE_EXTERNAL_STORAGE</code>) — exporting a file goes through Android's destination picker, never through direct access to your files</li>
-    <li>microphone / camera — no recording</li>
+    <li>microphone — no audio recording</li>
     <li>contacts — no access to your address book</li>
     <li>phone — no calls or SMS</li>
     <li>calendar — no writing</li>
