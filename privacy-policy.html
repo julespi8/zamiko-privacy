@@ -74,14 +74,14 @@
 
 <p>Les données stockées localement sont :</p>
 <ul>
-    <li>Profil de votre animal — chien ou chat (nom, espèce, race, date de naissance, poids, taille, poil, niveau d'énergie, sexe, statut de stérilisation, couleur de médaillon, photo optionnelle, notes). Pour la photo, vous choisissez : <strong>galerie</strong> (référence URI avec accès durable — supprimer le fichier de la galerie rend la référence inutilisable) ou <strong>appareil photo</strong> (image stockée uniquement dans le bac à sable privé de l'application, jamais envoyée).</li>
+    <li>Profil de votre animal — chien ou chat (nom, espèce, race, date de naissance, poids, taille, poil, niveau d'énergie, sexe, statut de stérilisation, couleur de médaillon, photo optionnelle, notes). Pour la photo, vous choisissez : <strong>galerie</strong> (l'application en garde une copie dans son bac à sable privé : supprimer l'original de la galerie n'y change rien) ou <strong>appareil photo</strong> (image stockée uniquement dans le bac à sable privé de l'application, jamais envoyée).</li>
     <li>Tâches familiales (repas, promenades, médicaments, soins, etc.) avec assignations, récurrences et historique</li>
     <li>Santé (vaccins, vermifuges, antiparasitaires, visites vétérinaires, poids, soins dentaires)</li>
     <li>Journal quotidien (appétit, selles, énergie, comportement, notes)</li>
     <li>Historique familial (qui a fait quoi et quand)</li>
     <li>Configuration de l'app (thème, mode clair/sombre, code PIN optionnel, liste des membres de la famille, membre actif sélectionné)</li>
-    <li><strong>Journal d'incident (depuis la version 1.0.0)</strong> — si l'application s'arrête sur une erreur, elle inscrit sur l'appareil le <em>diagnostic technique</em> de cet arrêt : date, version de l'app, version d'Android, modèle de l'appareil et trace de l'erreur. <strong>Aucune donnée du carnet n'y figure</strong> (ni animal, ni santé, ni journal, ni balade, ni photo). Ce journal ne quitte <strong>jamais</strong> l'appareil de lui-même : il s'affiche dans <em>Menu → Signaler un problème</em>, et vous seul décidez de le partager (ou de l'effacer). Il n'existe aucun serveur de collecte, aucun outil de rapport automatique.</li>
-    <li><strong>Nouvelles fonctionnalités locales (depuis la version 1.0.0) :</strong> widget d'accueil (AppWidget local avec cache sur l'appareil), passeport compagnon, suivi de la courbe de poids. Aucune synchronisation entre téléphones : vos données restent sur votre appareil.</li>
+    <li><strong>Journal d'incident (depuis la version 1.0.0)</strong> — si l'application s'arrête sur une erreur, elle inscrit sur l'appareil le <em>diagnostic technique</em> de cet arrêt : date, version de l'app, version d'Android, modèle de l'appareil et trace de l'erreur. <strong>Aucune donnée du carnet n'y figure</strong> (ni animal, ni santé, ni journal, ni balade, ni photo). Ce journal ne quitte <strong>jamais</strong> l'appareil de lui-même : il s'affiche dans <em>Menu → Votre avis</em>, et vous seul décidez de le partager (ou de l'effacer). Il n'existe aucun serveur de collecte, aucun outil de rapport automatique.</li>
+    <li><strong>Nouvelles fonctionnalités locales (depuis la version 1.0.0) :</strong> widget d'accueil (AppWidget local avec cache sur l'appareil), passeport compagnon et suivi de la courbe de poids. Aucune synchronisation entre téléphones : vos données restent sur votre appareil.</li>
 </ul>
 
 <div class="highlight">
@@ -101,7 +101,7 @@
 <h2>2. Permissions Android demandées</h2>
 <ul>
     <li><strong>POST_NOTIFICATIONS</strong> (Android 13+) : pour vous envoyer les rappels de repas, promenades, vaccins, vermifuges. Vous pouvez la refuser ; l'app fonctionnera sans notifications.</li>
-    <li><strong>Accès à la galerie (via SAF)</strong> : uniquement si vous choisissez une image déjà présente pour la fiche de votre animal. La photo reste dans votre galerie.</li>
+    <li><strong>Accès à la galerie (via SAF)</strong> : uniquement si vous choisissez une image déjà présente pour la fiche de votre animal. L'original reste dans votre galerie ; l'application en garde une copie privée. Il en va de même des photos santé et des documents que vous ajoutez.</li>
     <li><strong>CAMERA</strong> : uniquement si vous choisissez de photographier votre animal pour sa fiche. Refusable : la galerie et les portraits illustrés restent disponibles. La photo capturée est stockée dans le bac à sable de l'application. Ne transmet rien.</li>
     <li><strong>SCHEDULE_EXACT_ALARM</strong> (depuis V0.0.11) : pour sonner pile à l'heure de vos tâches (ex. repas 19h00). Sans elle, les rappels restent approximatifs via le système (toutes les ~12h).</li>
     <li><strong>RECEIVE_BOOT_COMPLETED</strong> (depuis V0.0.11) : pour replanifier vos rappels après un redémarrage du téléphone. Aucune donnée lue ni envoyée.</li>
@@ -154,7 +154,7 @@
     <li><strong>Droit d'accès</strong> : toutes vos données sont visibles dans l'app (écrans Animaux, Tâches, Santé, Balades, Historique familial)</li>
     <li><strong>Droit de rectification</strong> : vous pouvez modifier ou supprimer chaque entrée</li>
     <li><strong>Droit à l'effacement</strong> : menu → "Réinitialiser TOUTES les données" ou désinstaller l'app</li>
-    <li><strong>Droit à la portabilité</strong> : l'export complet de vos données brutes au format standard JSON est <strong>100 % libre et gratuit pour tous les utilisateurs</strong> (menu → « Sauvegarde » / « Exporter »). Vous pouvez exporter à tout moment, et réimporter une sauvegarde d'un seul animal, sans aucun paiement ni abonnement. Réimporter plusieurs animaux suppose l'achat unique (la version gratuite n'en accepte qu'un) : le fichier est alors refusé et les données déjà présentes ne sont pas modifiées. L'export du carnet en PDF relève aussi de cet achat.</li>
+    <li><strong>Droit à la portabilité</strong> : l'export complet de vos données brutes au format standard JSON est <strong>100 % libre et gratuit pour tous les utilisateurs</strong> (menu → « Sauvegarde » / « Exporter »). Vos photos et documents y sont joints : le fichier est alors un ZIP qui contient le JSON et ces fichiers, non chiffrés. Vous pouvez exporter à tout moment, et réimporter une sauvegarde d'un seul animal, sans aucun paiement ni abonnement. Réimporter plusieurs animaux suppose l'achat unique (la version gratuite n'en accepte qu'un) : le fichier est alors refusé et les données déjà présentes ne sont pas modifiées. L'export du carnet en PDF relève aussi de cet achat.</li>
     <li><strong>Droit d'opposition</strong> : vous pouvez désactiver les notifications à tout moment dans les paramètres Android</li>
 </ul>
 
@@ -182,8 +182,8 @@
 <ul>
     <li><a href="mailto:contact.salamandrestudio+zamiko@gmail.com">contact.salamandrestudio+zamiko@gmail.com</a></li>
     <li>Réponse sous 7 jours ouvrés</li>
-    <li>Les messages envoyés depuis « Votre avis » (votre adresse e-mail, votre texte, la version de l'appli, d'Android et la langue) servent uniquement à vous répondre et à améliorer Zamiko.</li>
 </ul>
+<p>Les messages envoyés volontairement depuis la section <em>Votre avis</em> ouvrent votre application de messagerie et servent uniquement à vous répondre et à améliorer Zamiko.</p>
 
 <h2>9. Base légale du traitement (RGPD)</h2>
 <p>Le traitement de vos données locales est fondé sur :</p>
@@ -214,14 +214,14 @@
 
 <p>Data stored locally:</p>
 <ul>
-    <li>Your pet's profile — dog or cat (name, species, breed, date of birth, weight, size, coat, energy level, sex, neuter status, tag colour, optional photo, notes). For the photo, you choose: <strong>gallery</strong> (URI reference with durable access — deleting the gallery file makes the reference useless) or <strong>camera</strong> (image stored only in the app's private sandbox, never sent).</li>
+    <li>Your pet's profile — dog or cat (name, species, breed, date of birth, weight, size, coat, energy level, sex, neuter status, tag colour, optional photo, notes). For the photo, you choose: <strong>gallery</strong> (the app keeps a copy in its private sandbox: deleting the original from the gallery changes nothing) or <strong>camera</strong> (image stored only in the app's private sandbox, never sent).</li>
     <li>Family tasks (meals, walks, medication, care, and so on) with assignments, recurrence and history</li>
     <li>Health (vaccines, deworming, parasite treatments, vet visits, weight, dental care)</li>
     <li>Daily log (appetite, stools, energy, behaviour, notes)</li>
     <li>Family history (who did what, and when)</li>
     <li>App settings (theme, light/dark mode, optional PIN, family members, selected active member)</li>
-    <li><strong>Incident log (since version 1.0.0)</strong> — if the app stops on an error, it writes on the device the <em>technical diagnosis</em> of that stop: date, app version, Android version, device model and the error trace. <strong>No logbook data is included</strong> (no pet, health, journal, walk or photo). This log never leaves the device by itself: it is shown in <em>Menu → Report a problem</em>, and only you decide to share it or delete it. There is no collection server and no automatic crash reporter.</li>
-    <li><strong>Local features (since version 1.0.0):</strong> home-screen widget (local AppWidget with an on-device cache), pet passport, weight curve. No sync between phones: your data stays on your device.</li>
+    <li><strong>Incident log (since version 1.0.0)</strong> — if the app stops on an error, it writes on the device the <em>technical diagnosis</em> of that stop: date, app version, Android version, device model and the error trace. <strong>No logbook data is included</strong> (no pet, health, journal, walk or photo). This log never leaves the device by itself: it is shown in <em>Menu → Your feedback</em>, and only you decide to share it or delete it. There is no collection server and no automatic crash reporter.</li>
+    <li><strong>Local features (since version 1.0.0):</strong> home-screen widget (local AppWidget with an on-device cache), pet passport and weight curve. No sync between phones: your data stays on your device.</li>
 </ul>
 
 <div class="highlight">
@@ -241,7 +241,7 @@
 <h2>2. Android permissions requested</h2>
 <ul>
     <li><strong>POST_NOTIFICATIONS</strong> (Android 13+): reminders for meals, walks, vaccines and deworming. You can refuse it; the app works without notifications.</li>
-    <li><strong>Gallery access (via SAF)</strong>: only if you pick an existing image for your pet's profile. The photo stays in your gallery.</li>
+    <li><strong>Gallery access (via SAF)</strong>: only if you pick an existing image for your pet's profile. The original stays in your gallery; the app keeps a private copy. The same applies to the health photos and documents you add.</li>
     <li><strong>CAMERA</strong>: only if you choose to photograph your pet for the profile. You can refuse it; the gallery and illustrated portraits remain available. The captured photo is stored in the app sandbox. Transmits nothing.</li>
     <li><strong>SCHEDULE_EXACT_ALARM</strong> (since V0.0.11): to ring exactly at the time of your tasks (for example a meal at 19:00). Without it, reminders stay approximate via the system (about every 12 hours).</li>
     <li><strong>RECEIVE_BOOT_COMPLETED</strong> (since V0.0.11): to reschedule your reminders after the phone restarts. No data is read or sent.</li>
@@ -294,7 +294,7 @@
     <li><strong>Access</strong>: all your data is visible in the app (Pets, Tasks, Health, Walks, Family history)</li>
     <li><strong>Rectification</strong>: you can edit or delete each entry</li>
     <li><strong>Erasure</strong>: Menu → “Reset ALL data”, or uninstall the app</li>
-    <li><strong>Portability</strong>: the full export of your raw data as standard JSON is <strong>100% free for every user</strong> (Menu → “Backup” / “Export”). You can export at any time, and re-import a backup of a single pet, with no payment and no subscription. Re-importing several pets requires the one-time purchase (the free version accepts only one): the file is then refused and the data already on the device is left unchanged. PDF export of the log is part of that same purchase.</li>
+    <li><strong>Portability</strong>: the full export of your raw data as standard JSON is <strong>100% free for every user</strong> (Menu → “Backup” / “Export”). Your photos and documents are included: the file is then a ZIP holding the JSON and those files, unencrypted. You can export at any time, and re-import a backup of a single pet, with no payment and no subscription. Re-importing several pets requires the one-time purchase (the free version accepts only one): the file is then refused and the data already on the device is left unchanged. PDF export of the log is part of that same purchase.</li>
     <li><strong>Objection</strong>: you can turn notifications off at any time in Android settings</li>
 </ul>
 
@@ -322,8 +322,8 @@
 <ul>
     <li><a href="mailto:contact.salamandrestudio+zamiko@gmail.com">contact.salamandrestudio+zamiko@gmail.com</a></li>
     <li>Reply within 7 business days</li>
-    <li>Messages sent from "Your feedback" (your email address, your text, the app version, Android version and language) are used only to reply to you and improve Zamiko.</li>
 </ul>
+<p>Messages sent voluntarily from the <em>Your feedback</em> section open your email app and are used only to reply to you and improve Zamiko.</p>
 
 <h2>9. Legal basis (GDPR)</h2>
 <p>Processing of your local data is based on:</p>
